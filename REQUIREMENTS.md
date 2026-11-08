@@ -11,12 +11,6 @@
   - They can choose the frequency with which their information updates, from roughly every 10 seconds to every few minutes.
 - Users can choose to temporarily share their location much faster (for instance once a second) for purposes such as finding one another in a crowd.
 
-# Privacy + Safety
-
-- All User data is protected from access by anyone but the other accounts with whom it is explicitly shared
-
-- Users can explicitly stop sharing their location for a period of time, or set a false location    (for safety reasons)
-
 # User Interface
 
 - Users can view a map containing the location of all
@@ -24,6 +18,12 @@
   - They can select any individual user on that map to track that user's location live, as well as view a trace of past location pings.
 
 - When opening the app, users are greeted with a startup screen that has them grant necessary permissions + shows them core features of the app.
+
+# Privacy + Safety
+
+- All User data is protected from access by anyone but the other accounts with whom it is explicitly shared
+
+- Users can explicitly stop sharing their location for a period of time, or set a false location    (for safety reasons)
 
 # Config
 
