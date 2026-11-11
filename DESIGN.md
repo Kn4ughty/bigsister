@@ -1,49 +1,53 @@
 # DESIGN
+## 0.0 HOW TO READ
+First digit of an index number is the part of Big Sister being designed.
+Second digit is the index of the requirement header being referenced. If the digit is 0, then the content isn't referencing a requirement header, but needs to be addressed.
+Third digit is the specific requirement point being addressed.
+## 1.0 Server
 
-## Server
+### 1.0.1 Requests
+Requests are handled as messages within the MLS protocol. Upon first loading the app, an HTTPS request is sent to the server to get its Key Package; all subsequent communication is handled through this channel.
 
+### 1.1 Account Management
 
-### Account Management
+#### **1.1.1** 
+> Users can create accounts, choosing names and profile pictures
 
-#### **1.1** "Users can create accounts, choosing names and profile pictures"
-Accounts can be initialised through a single request to the server, containing public key and username. The private / public key pair will, obviously, be generated on the client's device. [[#Clients|See More]]
-From here, signed requests can be sent to update / add usernames and profile pictures, as well as all other activity.
-Accounts shall be stored in a Postgres database, with a public key used to verify interactions, as well as a username. If a profile picture is assigned, it will be stored statically as an image named with the user's public key. 
-#### **1.2** "Users can connect with other accounts, choosing for each account how much information that account is able to see."
-Users send connection requests to the server containing the public key of the user with whom they want to connect. This connection is passed on to the user via an empty ping to the notification websocket, and then a stored connection request table that the user can poll at their own volition (though typically in response to the notification) 
-Users' connections to other users will be stored in a separate intermediary table containing the public keys of both users. Management of information sharing will be handled by the client, which will transmit as much information via the server as it is configured to. [[#Clients|See More]]
+User account creation is handled client-side via the MLS Protocol. Profile Pictures are stored locally, and transmitted to other users (again via MLS).
+Users also submit their usernames and Key Packages to the server. These packages are then stored in a database, along with their preference for being discovered by searching:
 
 ```
-Accounts ex.                         Connections ex.                                                
-+------------+----------+            +-------------+-------------+
-| Public Key | Username |            | Connectee 1 | Connectee 2 |
-+------------+----------+            +-------------+-------------+
-| 4354y89thr | Maddie   |            | 4354y89thr  | hju76t5grf  | %% Maddie is connected with Dawn %%
-+------------+----------+            +-------------+-------------+
-| hju76t5grf | Dawn     |            | hju76t5grf  | nhbtgrghyb  | %% Dawn is connected with Lycanea %%
-+------------+----------+            +-------------+-------------+
-| nhbtgrghyb | Lycanea  |            | nhbtgrghyb  | 4354y89thr  | %% Lycanea is connected with Maddie %%
-+------------+----------+            +-------------+-------------+
-                                     NOTE: Although these comments are
-                                           written as "<1> connects
-                                           with <2>", order Does Not
-                                           Matter %%
-
-
-Connection Requests ex.
-+------------+------------+
-| Requestor  | Requestee  |
-+------------+------------+
-| 4354y89thr | hju76t5grf | %% Maddie requests to connect with Dawn %%
-+------------+------------+
-| hju76t5grf | nhbtgrghyb | %% Dawn requests to connect with Lycanea %%
-+------------+------------+
-| nhbtgrghyb | 4354y89thr | %% Lycanea requests to connect with Maddie %%
-+------------+------------+
++=============+==========+===================+
+| Key Package | Username | Visible in Search |
++=============+==========+===================+
+| 4354y89thr  | Maddie   | false             |
++-------------+----------+-------------------+
+| hju76t5grf  | Dawn     | true              |
++-------------+----------+-------------------+
+| nhbtgrghyb  | Lycanea  | true              |
++-------------+----------+-------------------+
 ```
 
-## Clients
+Usernames and visibility can be updated at any time with a request to the server.
+
+#### **1.1.2** 
+> Users can connect with other accounts, choosing for each account how much information that account is able to see.
+User discovery is facilitated by requests to the accounts database. Beyond this, it is handled entirely between clients.  
+Users send connection requests via MLS to the user with whom they want to connect. Authentication, authorisation of requests, and management of transmitted data is handled between clients. [[#**2.1.2**"|See More]]
+
+## 2.0 Clients
+
+### **2.1** Account Management
+
+#### **2.1.2** 
+> Users can connect with other accounts, choosing for each how much information that account is able to see
+
 Users can make connection requests by:
-- Scanning a QR Code with their public key / entering the key manually
-- Searching for their username within the app
+- Scanning a QR Code with their Key Package / entering the Key Package manually 
+- Searching for their username within the server's database
 Either way, once the request is sent, and then accepted, the requestee will be given a series of characters comprising a 'verification code'. In order to confirm the connection, the requester must then type in this sequence, confirming they have matched with the correction person.
+
+#### **2.1.3** 
+> If a user loses access to their account for whatever reason, they can request account deletion so that duplicate redundant accounts don't confuse others. 
+
+During the onboarding process, users have the option to select "Lost access to your account?" when invited to sign into their old account. Once they do, they can search all indexable accounts for their account, and select it.
