@@ -22,7 +22,7 @@ between devices for the following reasons:
         - In the case of initial user sharing, that would be done via a QR code shown on screen or a sharelink, again sent over an existing secure channel
     - The delivery service (the primary role of the server we would make) is untrusted (this is good!)
     - MLS messages should be operated over a secure channel [RFC-9420#3.2-12](https://www.rfc-editor.org/rfc/rfc9420.html#section-3.2-12). 
-    i.e MLS messages should be sent over TLS to the pawswap server
+    i.e MLS messages should be sent over TLS to the server
 - Well tested and audited cryptography
 - Also solves user authentication, as users can be authenticated by their MLS keys
 
@@ -43,28 +43,14 @@ Upon first loading the app, an HTTPS request is sent to the server to get its Ke
 #### **1.1.1** 
 > Users can create accounts, choosing names and profile pictures
 
-User account creation is handled client-side via the MLS Protocol. Profile Pictures are stored locally, and transmitted to other users (again via MLS).
-Users also submit their usernames and Key Packages to the server. These packages are then stored in a database, along with their preference for being discovered by searching:
+User information such as username and profile picture UUID are stored in the 
+Key Package. 
+Profile pictures will be uploaded to the server / CDN (tbd), and a UUID identifier returned.
+There should be size and resolution limits on picture uploads.
+Profile pictures are considered public and should be communicated to users as such.
 
-```
-+=============+==========+===================+
-| Key Package | Username | Visible in Search |
-+=============+==========+===================+
-| 4354y89thr  | Maddie   | false             |
-+-------------+----------+-------------------+
-| hju76t5grf  | Dawn     | true              |
-+-------------+----------+-------------------+
-| nhbtgrghyb  | Lycanea  | true              |
-+-------------+----------+-------------------+
-```
-
-Usernames and visibility can be updated at any time with a request to the server.
-
-#### **1.1.2** 
-> Users can connect with other accounts, choosing for each account how much information that account is able to see.
-
-User discovery is facilitated by requests to the accounts database. Beyond this, it is handled entirely between clients.  
-Users send connection requests via MLS to the user with whom they want to connect. Authentication, authorisation of requests, and management of transmitted data is handled between clients. [[#**2.1.2**"|See More]]
+If a user credential is updated with a new name or pfp UUID, 
+then an update message must be sent to all chats as per [RFC-9420#5.3.1-4.4](https://www.rfc-editor.org/rfc/rfc9420.html#section-5.3.1-4.4).
 
 ## 2.0 Clients
 
@@ -74,11 +60,16 @@ Users send connection requests via MLS to the user with whom they want to connec
 > Users can connect with other accounts, choosing for each how much information that account is able to see
 
 Users can make connection requests by:
-- Scanning a QR Code with their Key Package / entering the Key Package manually 
-- Searching for their username within the server's database
+- Scanning a QR Code with their Key Package
+- Receiving a URI link that contains the encoded Key Package
+- By making a "Discovery Request". See [[####**2.1.3**]]
+
 Either way, once the request is sent, and then accepted, the requestee will be given a series of characters comprising a 'verification code'. In order to confirm the connection, the requester must then type in this sequence, confirming they have matched with the correction person.
 
-#### **2.1.3** 
-> If a user loses access to their account for whatever reason, they can request account deletion so that duplicate redundant accounts don't confuse others. 
+#### **2.1.3**
+> Users can make a "Discovery Request" to other users, asking for all the users they know about
 
-During the onboarding process, users have the option to select "Lost access to your account?" when invited to sign into their old account. Once they do, they can search all indexable accounts for their account, and select it.
+The requestee can send a message to another users, asking for their known users.
+The requested can then choose to accept or deny this request, or enable auto accepting of discovery requests.
+The requested will return a list of Key Packages.
+
