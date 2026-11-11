@@ -5,7 +5,7 @@
 
 - **1.2** Users can connect with other accounts, choosing for each account how much information it is able to see.
 
-- **1.3** If a user loses access to their account for whatever reason, they can request account deletion so they get the username back. They can't have their key reset tho (obvi)
+- **1.3** If a user loses access to their account for whatever reason, they can request account deletion so that duplicate redundant accounts don't confuse others. They can't have their key reset tho (obvi)
 
 ## **2.0** Location Sharing
 - **2.1** Users can passively share their location, as well as on/offline status and data such as battery life and mobile data connection strength (so as to explain if they fall off the radar) with a list of approved other users.
