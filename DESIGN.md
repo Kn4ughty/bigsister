@@ -69,14 +69,33 @@ then an update message must be sent to all chats as per [RFC-9420#5.3.1-4.4](htt
 Users can make connection requests by:
 - Scanning a QR Code with their Key Package
 - Receiving a URI link that contains the encoded Key Package
-- By making a "Discovery Request". See [[####**2.1.3**]]
+- By making a "Discovery Request". See [[#**2.1.2.1** Discovery Requests]]
 
 Either way, once the request is sent, and then accepted, the requestee will be given a series of characters comprising a 'verification code'. In order to confirm the connection, the requester must then type in this sequence, confirming they have matched with the correction person.
 
-#### **2.1.3**
-> Users can make a "Discovery Request" to other users, asking for all the users they know about
+##### **2.1.2.1** Discovery Requests
+Users can send a request to other users with whom they are connected for a list of that user's connections.
+If accepted, this list will only return users who have chosen to be visible to discovery requests.
+The requested users can then choose to accept or deny this request, or choose to automatically accept all discovery requests.
+The returned list will contain Connections' Key Packages, usernames and profile pictures.
 
-The requestee can send a message to another users, asking for their known users.
-The requested can then choose to accept or deny this request, or enable auto accepting of discovery requests.
-The requested will return a list of Key Packages.
+### **2.2** Location Sharing
+
+#### **2.2.1**
+> Users can passively share their location, as well as on/offline status and data such as battery life and mobile data connection strength (so as to explain if they fall off the radar) with a list of approved other users.
+
+Updates are sent as plaintext JSON via MLS to connected users at a period known to all parties. If this period is exceeded by 30 seconds, the user is assumed to be offline by all would-be recipients.
+For each connected user, the user can choose to share as many of location, battery level, and connection strength as they prefer. For each datum, a group is created containing the members who are allowed to receive that datum, and it will be encrypted and sent to the groupchat.
+When the update period expires and a new update is due, a service wakes, and sends a message in each of these group chats with the relevant information.
+
+##### **2.2.1.1** 
+> They can choose the frequency with which their information updates, from roughly every 10 seconds to every few minutes.
+
+A repeated alarm is set, triggered at an interval selected by the user during initial setup and configurable in settings.
+
+##### **2.2.1.2**
+> Users can choose to temporarily share their location much faster (for instance once a second) for purposes such as finding one another in a crowd.
+
+On the main page of the client app, there is a large button to share location rapidly. Once selected, the user is presented with an intermediary challenge which warns the user about the potential battery impact & forces them to confirm their intent, and asks them to choose for how long they want to share their location at this increased rate. 
+Once they confirm, they are prompted to select which of their connections they want to share with at this increased rate. A new groupchat is created with these users. Until the selected period expires, the user sends their location data to that group chat every second. They also have the opportunity to cancel this operation early by pressing the same button (which will be visually altered to convey 'stop').
 
