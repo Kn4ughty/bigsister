@@ -37,6 +37,13 @@ All subsequent communication regarding user information, like username is sent t
 Requests to the server are handled as messages within the MLS protocol.
 Upon first loading the app, an HTTPS request is sent to the server to get its Key Package; all subsequent communication is handled through this channel.
 
+#### 1.0.1.1 Message Caching Considerations
+It is possible that given the number of messages that will be sent to a user will be so voluminous as to overwhelm both the server and a client upon coming back online and being bombarded with cached messages. 
+Should this be the case, one possible solution is as follows:
+
+Whenever a user ("Maddie") intends to sent a message to another user ("Dawn"), Maddie firsts ask the server whether Dawn has any unreceived messages from her. 
+If this is the case, Maddie rolls back her forward-encryption state to before the message was sent, then sends a new message with the contents of the previous message and the new message. The server, upon receiving this message, removes the last cached message Maddie sent to Dawn and replaces it with the new message.
+Otherwise, the message is cached and queued to be sent to Dawn as normal.
 
 ### 1.1 Account Management
 
