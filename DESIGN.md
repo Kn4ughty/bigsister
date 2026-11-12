@@ -66,17 +66,20 @@ then an update message must be sent to all chats as per [RFC-9420#5.3.1-4.4](htt
 #### **2.1.2** 
 > Users can connect with other accounts, choosing for each how much information that account is able to see
 
-Users can make connection requests by:
-- Scanning a QR Code with their Key Package
-- Receiving a URI link that contains the encoded Key Package
-- By making a "Discovery Request". See [[#**2.1.2.1** Discovery Requests]]
+A button is present in the bottom left corner (floating just above the bottom panel) that opens an "Add new users" overlay.
+Once open, users can choose to make connection requests by:
+- Scanning a QR Code with their Key Package and host server URL/IP 
+- Receiving a URI link that contains the encoded Key Package and host server URL/IP
+- By making a "Introduction Request". See [[#**2.1.2.1** Introduction Requests]]
+
+Each of these options will open a page with the requisite elements to perform its function.
 
 Either way, once the request is sent, and then accepted, the requestee will be given a series of characters comprising a 'verification code'. In order to confirm the connection, the requester must then type in this sequence, confirming they have matched with the correction person.
 
-##### **2.1.2.1** Discovery Requests
+##### **2.1.2.1** Introduction Requests
 Users can send a request to other users with whom they are connected for a list of that user's connections.
-If accepted, this list will only return users who have chosen to be visible to discovery requests.
-The requested users can then choose to accept or deny this request, or choose to automatically accept all discovery requests.
+If accepted, this list will only return users who have chosen to be visible to introduction requests.
+The requested users can then choose to accept or deny this request, or choose to automatically accept all introduction requests.
 The returned list will contain Connections' Key Packages, usernames and profile pictures.
 
 ### **2.2** Location Sharing
@@ -84,7 +87,7 @@ The returned list will contain Connections' Key Packages, usernames and profile 
 #### **2.2.1**
 > Users can passively share their location, as well as on/offline status and data such as battery life and mobile data connection strength (so as to explain if they fall off the radar) with a list of approved other users.
 
-Updates are sent as plaintext JSON via MLS to connected users at a period known to all parties. If this period is exceeded by 30 seconds, the user is assumed to be offline by all would-be recipients.
+Updates are sent as plaintext JSON via MLS to connected users at a period known to all parties. If this period is exceeded by some multiple of itself (TBD), the user is presumed to be offline by all would-be recipients.
 For each connected user, the user can choose to share as many of location, battery level, and connection strength as they prefer. For each datum, a group is created containing the members who are allowed to receive that datum, and it will be encrypted and sent to the groupchat.
 When the update period expires and a new update is due, a service wakes, and sends a message in each of these group chats with the relevant information.
 
@@ -99,3 +102,44 @@ A repeated alarm is set, triggered at an interval selected by the user during in
 On the main page of the client app, there is a large button to share location rapidly. Once selected, the user is presented with an intermediary challenge which warns the user about the potential battery impact & forces them to confirm their intent, and asks them to choose for how long they want to share their location at this increased rate. 
 Once they confirm, they are prompted to select which of their connections they want to share with at this increased rate. A new groupchat is created with these users. Until the selected period expires, the user sends their location data to that group chat every second. They also have the opportunity to cancel this operation early by pressing the same button (which will be visually altered to convey 'stop').
 
+### **2.3** User Interface
+
+#### **2.3.1**
+> Users can view a map containing the location of all other accounts of which they have permission to view the location.
+
+The primary page of the application is an OpenMaps map (either locally stored or streamed at the user's discretion). Overlaid upon this map is a dot for each person for whom the user can track their location. Dots consist of a user's profile picture within a circle with a white border. Users who are presumed to be offline are displayed in grayscale, whilst all others are full colour.
+
+##### **2.3.1.1**
+> They can select any individual user on that map to track that user's location live, as well as view a trace of past location pings.
+
+
+At the bottom of the screen is a handle for a panel that can be dragged up to reveal a list of all the connected users. Any of these users can be selected to open a User Panel, which comprises:
+- A header line, displaying the user's profile picture and name, as well as battery life and connection strength if applicable
+- A row of buttons with options for removing or managing permissions, as well as requesting introductions
+Any dot can be selected; doing so will focus that dot, and reveal a polyline trace showing the last hour's worth of location history. Selecting a dot will also change the handle at the bottom of the screen to open that user's User Panel. 
+
+#### **2.3.2**
+> When opening the app, users are greeted with a startup screen that has them grant necessary permissions + shows them core features of the app.
+
+The startup screen is a series of pages in the form we're all familiar with.
+It should display:
+1. A "Welcome" page
+2. A request for location permissions
+3. A request for power management exemptions
+4. An invitation to enter a server URL
+5. An invitation to add a user (with a skip button)
+6. A scrolling explanation of
+    - The central map
+    - How to track/view users
+    - How to add users
+    - How to configure settings
+7. A "You're all set up!" page
+
+A value will be stored in a Datastore to prevent the banner from displaying more than once.
+
+#### Settings
+An icon button is present in the top right corner. When clicked, it opens a page with all requisite settings, including:
+- Transmission period
+- Visibility in introduction requests
+- Styling (themes, etc.)
+- Notifications (TBD)
