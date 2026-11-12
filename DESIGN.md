@@ -109,7 +109,7 @@ Once they confirm, they are prompted to select which of their connections they w
 #### **2.3.1**
 > Users can view a map containing the location of all other accounts of which they have permission to view the location.
 
-The primary page of the application is an OpenMaps map (either locally stored or streamed at the user's discretion). Overlaid upon this map is a dot for each person for whom the user can track their location. Dots consist of a user's profile picture within a circle with a white border. Users who are presumed to be offline are displayed in grayscale, whilst all others are full colour.
+The primary page of the application is an OpenStreetMap map (either locally stored or streamed at the user's discretion). Overlaid upon this map is a dot for each person for whom the user can track their location. Dots consist of a user's profile picture within a circle with a white border. Users who are presumed to be offline are displayed in grayscale, whilst all others are full colour.
 
 ##### **2.3.1.1**
 > They can select any individual user on that map to track that user's location live, as well as view a trace of past location pings.
