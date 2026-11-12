@@ -6,6 +6,8 @@
 
 ## [Requirements Definition](REQUIREMENTS.md)
 
+## [Design Specification](DESIGN.md)
+
 ## Development
 You may need to install "NDK (Side by Side)" from the SDK Tools tab of the android studio "SDK Manager"
 
