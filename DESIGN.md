@@ -50,13 +50,11 @@ Otherwise, the message is cached and queued to be sent to Dawn as normal.
 #### **1.1.1** 
 > Users can create accounts, choosing names and profile pictures
 
-User information such as username and profile picture UUID are stored in the 
-Key Package. 
-Profile pictures will be uploaded to the server / CDN (tbd), and a UUID identifier returned.
-There should be size and resolution limits on picture uploads.
-Profile pictures are considered public and should be communicated to users as such.
+User information such as username and profile picture are stored in the MLS Key Package Credentials.
+There are size and resolution limits on picture uploads. (TBD)
+Profile pictures are considered public and will be communicated to users as such.
 
-If a user credential is updated with a new name or pfp UUID, 
+If a user Credential is updated with a new name or pfp, 
 then an update message must be sent to all chats as per [RFC-9420#5.3.1-4.4](https://www.rfc-editor.org/rfc/rfc9420.html#section-5.3.1-4.4).
 
 ## 2.0 Clients
@@ -66,15 +64,16 @@ then an update message must be sent to all chats as per [RFC-9420#5.3.1-4.4](htt
 #### **2.1.2** 
 > Users can connect with other accounts, choosing for each how much information that account is able to see
 
-A button is present in the bottom left corner (floating just above the bottom panel) that opens an "Add new users" overlay.
+A button is present that opens an "Add new users" overlay.
 Once open, users can choose to make connection requests by:
-- Scanning a QR Code with their Key Package and host server URL/IP 
-- Receiving a URI link that contains the encoded Key Package and host server URL/IP
+- Scanning a QR Code with their User Identifier and host server URL/IP 
+- Receiving a URI link that contains the same as above
 - By making a "Introduction Request". See [[#**2.1.2.1** Introduction Requests]]
 
 Each of these options will open a page with the requisite elements to perform its function.
 
-Either way, once the request is sent, and then accepted, the requestee will be given a series of characters comprising a 'verification code'. In order to confirm the connection, the requester must then type in this sequence, confirming they have matched with the correction person.
+Either way, once the request is sent, and then accepted, the requestee will be given a series of characters comprising a 'verification code'.
+In order to confirm the connection, the requester **must** then type in this sequence, confirming they have matched with the correction person.
 
 ##### **2.1.2.1** Introduction Requests
 Users can send a request to other users with whom they are connected for a list of that user's connections.
@@ -87,14 +86,17 @@ The returned list will contain Connections' Key Packages, usernames and profile 
 #### **2.2.1**
 > Users can passively share their location, as well as on/offline status and data such as battery life and mobile data connection strength (so as to explain if they fall off the radar) with a list of approved other users.
 
-Updates are sent as plaintext JSON via MLS to connected users at a period known to all parties. If this period is exceeded by some multiple of itself (TBD), the user is presumed to be offline by all would-be recipients.
-For each connected user, the user can choose to share as many of location, battery level, and connection strength as they prefer. For each datum, a group is created containing the members who are allowed to receive that datum, and it will be encrypted and sent to the groupchat.
+Updates are sent as serialized data (format TBD) via MLS to connected users at a period known to all parties. If this period is exceeded by some multiple of itself (TBD), the user is presumed to be offline by all would-be recipients.
+
+For each connected user, the user can choose to share as many of location, battery level, and connection strength as they prefer.
+For each datum, a group is created containing the members who are allowed to receive that datum, and it will be encrypted and sent to the groupchat.
+
 When the update period expires and a new update is due, a service wakes, and sends a message in each of these group chats with the relevant information.
 
 ##### **2.2.1.1** 
 > They can choose the frequency with which their information updates, from roughly every 10 seconds to every few minutes.
 
-A repeated alarm is set, triggered at an interval selected by the user during initial setup and configurable in settings.
+A repeated alarm (android scheduled task) is set, triggered at an interval selected by the user during initial setup and configurable in settings.
 
 ##### **2.2.1.2**
 > Users can choose to temporarily share their location much faster (for instance once a second) for purposes such as finding one another in a crowd.
@@ -112,7 +114,6 @@ The primary page of the application is an OpenMaps map (either locally stored or
 ##### **2.3.1.1**
 > They can select any individual user on that map to track that user's location live, as well as view a trace of past location pings.
 
-
 At the bottom of the screen is a handle for a panel that can be dragged up to reveal a list of all the connected users. Any of these users can be selected to open a User Panel, which comprises:
 - A header line, displaying the user's profile picture and name, as well as battery life and connection strength if applicable
 - A row of buttons with options for removing or managing permissions, as well as requesting introductions
@@ -126,14 +127,15 @@ It should display:
 1. A "Welcome" page
 2. A request for location permissions
 3. A request for power management exemptions
-4. An invitation to enter a server URL
-5. An invitation to add a user (with a skip button)
-6. A scrolling explanation of
+4. Username and profile pic setup, pfp setup should be skippable
+5. An invitation to enter a server URL
+6. An invitation to add a user (with a skip button)
+7. A scrolling explanation of
     - The central map
     - How to track/view users
     - How to add users
     - How to configure settings
-7. A "You're all set up!" page
+8. A "You're all set up!" page
 
 A value will be stored in a Datastore to prevent the banner from displaying more than once.
 
@@ -143,3 +145,4 @@ An icon button is present in the top right corner. When clicked, it opens a page
 - Visibility in introduction requests
 - Styling (themes, etc.)
 - Notifications (TBD)
+- Username and profile picture
