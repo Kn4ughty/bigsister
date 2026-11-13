@@ -18,6 +18,8 @@ import org.jetbrains.compose.resources.painterResource
 
 import bigsister.shared.generated.resources.Res
 import bigsister.shared.generated.resources.compose_multiplatform
+import space.pawswap.bigsister.rust.longAdd
+
 
 @Composable
 @Preview
@@ -42,6 +44,7 @@ fun App() {
                 ) {
                     Image(painterResource(Res.drawable.compose_multiplatform), null)
                     Text("Compose: $greeting")
+                    Text("Adding two numbers ${longAdd(1 , 2)}", )
                 }
             }
         }

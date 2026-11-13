@@ -1,0 +1,13 @@
+[package]
+name = "big_sister_rust"
+version = "0.1.0"
+editiion = "2024"
+publish = false
+
+[lib]
+name = "big_sister_rust"
+crate-type = ["lib", "cdylib", "staticlib"]
+path = "src/commonMain/rust/lib.rs"
+
+[dependencies]
+uniffi = "0.32.0"

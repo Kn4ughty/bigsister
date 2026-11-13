@@ -5,9 +5,19 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    id("ch.ubique.uniffi.plugin") version "1.3.0"
+}
+
+uniffi {
+    generateFromLibrary {
+        packageName = "space.pawswap.bigsister.rust"
+    }
 }
 
 kotlin {
+
+//    jvmToolchain(17)
+
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -22,7 +32,7 @@ kotlin {
        compileSdk = libs.versions.android.compileSdk.get().toInt()
        minSdk = libs.versions.android.minSdk.get().toInt()
        compilerOptions {
-           jvmTarget = JvmTarget.JVM_11
+           jvmTarget = JvmTarget.JVM_17
        }
        androidResources {
            enable = true
