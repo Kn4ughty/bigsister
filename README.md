@@ -4,6 +4,8 @@
 
 ## [Requirements Definition](REQUIREMENTS.md)
 
+## Development
+You may need to install "NDK (Side by Side)" from the SDK Tools tab of the android studio "SDK Manager"
 
 ## Project Information
 This is a Kotlin Multiplatform project targeting Android, iOS.
