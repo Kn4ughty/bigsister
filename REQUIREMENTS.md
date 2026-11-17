@@ -4,9 +4,7 @@
 - **1.1** Users can create accounts, choosing names and profile pictures.
 
 - **1.2** Users can connect with other accounts, choosing for each account how much information it is able to see.
-
-- **1.3** If a user loses access to their account for whatever reason, they can request account deletion so they get the username back. They can't have their key reset tho (obvi)
-
+    - **1.2.1** Users can connect with users tethered to a different host server.
 ## **2.0** Location Sharing
 - **2.1** Users can passively share their location, as well as on/offline status and data such as battery life and mobile data connection strength (so as to explain if they fall off the radar) with a list of approved other users.
 
@@ -30,3 +28,4 @@
 ## **5.0** Config
 
 - **5.1** Users can choose to change the host server through which they communicate, allowing them to host their own instance of Big Sister™️
+
