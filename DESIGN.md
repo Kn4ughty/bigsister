@@ -30,43 +30,36 @@ The specific MLS implementation chosen is [openMLS](https://openmls.tech/).
 OpenMLS is written in rust and does not provide its own kotlin bindings, so we will have to write our own
 using [uniffi-rs](https://github.com/mozilla/uniffi-rs) (uniffi seems like the most mature and supported option)
 
-Upon first loading the app, and after the user selects their server instance,
-a HTTPS connection is sent to the server to get its MLS Key Package.
-All subsequent communication regarding user information, like username is sent through this channel
-
-Requests to the server are handled as messages within the MLS protocol.
-Upon first loading the app, an HTTPS request is sent to the server to get its Key Package; all subsequent communication is handled through this channel.
-
-#### 1.0.1.1 Message Caching Considerations
-It is possible that given the number of messages that will be sent to a user will be so voluminous as to overwhelm both the server and a client upon coming back online and being bombarded with cached messages. 
-Should this be the case, one possible solution is as follows:
-
-Whenever a user ("Maddie") intends to sent a message to another user ("Dawn"), Maddie firsts ask the server whether Dawn has any unreceived messages from her. 
-If this is the case, Maddie rolls back her forward-encryption state to before the message was sent, then sends a new message with the contents of the previous message and the new message. The server, upon receiving this message, removes the last cached message Maddie sent to Dawn and replaces it with the new message.
-Otherwise, the message is cached and queued to be sent to Dawn as normal.
-
 ### 1.1 Account Management
-
 #### **1.1.1** 
 > Users can create accounts, choosing names and profile pictures
 
-User information such as username and profile picture are stored in the MLS Key Package Credentials.
-There are size and resolution limits on picture uploads. (TBD)
-Profile pictures are considered public and will be communicated to users as such.
+Clients can "take dibs" on a UUID by registering it with a secret password.
 
-If a user Credential is updated with a new name or pfp, 
-then an update message must be sent to all chats as per [RFC-9420#5.3.1-4.4](https://www.rfc-editor.org/rfc/rfc9420.html#section-5.3.1-4.4).
 
 ## 2.0 Clients
 
 ### **2.1** Account Management
+
+#### **2.1.1** 
+> Users can create accounts, choosing names and profile pictures
+
+Users will be identified by a UUID, generated on device (collision chance is nill).
+
+The client will automatically generate a secure password, then register this UUID and password pair to the DS. (This is effectively just automated account creation).
+Then requests for new messages from a specific UUID must be accompanied with this password, thereby preventing message stealing.
+
+The client will store their UUID as the credential in their KeyPackage
+
+Names and profile pictures of users will be sent as an MLS message after the chat is initialised, and *not* as part of the KeyPackage.
+This way names and profile pictures stay private and are not visible to any third parties unless authorised.
 
 #### **2.1.2** 
 > Users can connect with other accounts, choosing for each how much information that account is able to see
 
 A button is present that opens an "Add new users" overlay.
 Once open, users can choose to make connection requests by:
-- Scanning a QR Code with their User Identifier and host server URL/IP 
+- Scanning a QR Code with their DS instance, KeyPackage and their Display Name (for user confirmation)
 - Receiving a URI link that contains the same as above
 - By making a "Introduction Request". See [[#**2.1.2.1** Introduction Requests]]
 
@@ -88,10 +81,10 @@ The returned list will contain Connections' Key Packages, usernames and profile 
 
 Updates are sent as serialized data (format TBD) via MLS to connected users at a period known to all parties. If this period is exceeded by some multiple of itself (TBD), the user is presumed to be offline by all would-be recipients.
 
-For each connected user, the user can choose to share as many of location, battery level, and connection strength as they prefer.
-For each datum, a group is created containing the members who are allowed to receive that datum, and it will be encrypted and sent to the groupchat.
+For each connected user, the user can choose to share as many of location, battery level, and connection strength as they prefer. 
+This is then sent in an individual chat.
 
-When the update period expires and a new update is due, a service wakes, and sends a message in each of these group chats with the relevant information.
+When the status update is due, a service wakes, and sends a message to each chat with the relevant information.
 
 ##### **2.2.1.1** 
 > They can choose the frequency with which their information updates, from roughly every 10 seconds to every few minutes.
@@ -102,7 +95,9 @@ A repeated alarm (android scheduled task) is set, triggered at an interval selec
 > Users can choose to temporarily share their location much faster (for instance once a second) for purposes such as finding one another in a crowd.
 
 On the main page of the client app, there is a large button to share location rapidly. Once selected, the user is presented with an intermediary challenge which warns the user about the potential battery impact & forces them to confirm their intent, and asks them to choose for how long they want to share their location at this increased rate. 
-Once they confirm, they are prompted to select which of their connections they want to share with at this increased rate. A new groupchat is created with these users. Until the selected period expires, the user sends their location data to that group chat every second. They also have the opportunity to cancel this operation early by pressing the same button (which will be visually altered to convey 'stop').
+Once they confirm, they are prompted to select which of their connections they want to share with at this increased rate. 
+Then the status update is then sent in existing chats every second until the selected period expires.
+They also have the opportunity to cancel this operation early by pressing the same button (which will be visually altered to convey 'stop').
 
 ### **2.3** User Interface
 
