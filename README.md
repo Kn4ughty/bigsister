@@ -4,12 +4,16 @@
 > [!NOTE]
 > Big Sister is watching you...
 
+
 ## [Requirements Definition](REQUIREMENTS.md)
 
 ## [Design Specification](DESIGN.md)
 
 ## Development
-You may need to install "NDK (Side by Side)" from the SDK Tools tab of the android studio "SDK Manager"
+
+### AI Usage Disclosure
+**All** LLM use on this project is forbidden. All code must be 100% human written. You may **not** use AI for code review.
+
 
 ## Project Information
 This is a Kotlin Multiplatform project targeting Android, iOS.
@@ -40,7 +44,14 @@ Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
 - Android tests: `./gradlew :shared:testAndroidHostTest`
 - iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
 
----
+### Troubleshooting
+If during compilation of the kotlin app, you get a NullPointerException, you will need to install
+"NDK (Side by Side)" from the SDK Tools tab of the Android Studio "SDK Manager".
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+<a href="https://brainmade.org/">
+    <img src="assets/brainmade-mark.png" height=100/>
+</a>
 
+<a href="https://0rwx.com/">
+    <img src="assets/AI-0-dark.png" width=100/> 
+</a>
