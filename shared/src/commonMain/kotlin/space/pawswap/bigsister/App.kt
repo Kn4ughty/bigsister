@@ -1,5 +1,6 @@
 package space.pawswap.bigsister
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,22 +20,31 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun App(mapElement: @Composable () -> Unit) {
+    val uiState by remember { mutableStateOf(UiState(null)) }
+
     MaterialTheme {
         BottomSheetScaffold(
             sheetSwipeEnabled = true,
             sheetContent = {
                 Box(Modifier
                     .heightIn(max = 600.dp)
+                    .animateContentSize()
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .verticalScroll(rememberScrollState()),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        repeat(10) {
-                            UserListElement()
-                            HorizontalDivider(Modifier.fillMaxWidth(0.6f))
+                    if (uiState.selectedUser == null) {
+                        Column(
+                            modifier = Modifier
+                                .verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            val dummyUser = User("Dummy User", "13254thgbfewty55644t4r3efgthy45")
+
+                            repeat(10) {
+                                UserListElement(dummyUser, {uiState.selectedUser = dummyUser})
+                                HorizontalDivider(Modifier.fillMaxWidth(0.6f))
+                            }
                         }
+                    } else {
+                        UserProfile(uiState.selectedUser!!, {uiState.selectedUser = null})
                     }
                 }
             }
