@@ -2,40 +2,108 @@ package space.pawswap.bigsister
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import java.awt.Color
 
 @Composable
 fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
-    Box {
+    Box(
+        modifier = Modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center
+    ) {
         FilledTonalIconButton(
             onBackButtonClicked,
-            modifier = Modifier.align(Alignment.TopStart)
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 30.dp)
         ) {
             Text("<")
         }
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(0.8f),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Card(shape = CircleShape) {
                 Text("\n\n\n               PFP               \n\n\n")
             }
-            Text(user.usr)
-            Text(user.uuid, style = MaterialTheme.typography.labelSmall)
+            Text(
+                user.usr,
+                style = MaterialTheme.typography.displaySmall
+            )
+            Text(
+                user.uuid,
+                style = MaterialTheme.typography.labelSmall,
+            )
+            Spacer(Modifier.height(10.dp))
+            Row {
+                Text("Battery")
+                Spacer(Modifier.width(20.dp))
+                Text("Wireless")
+            }
+            HorizontalDivider(Modifier.fillMaxWidth(0.7f).padding(vertical = 15.dp))
+            Text(
+                "Permissions",
+                style = MaterialTheme.typography.labelSmall
+            )
+            Row {
+                Text(
+                    "Location",
+                    modifier = Modifier.weight(1f)
+                )
+                Checkbox(true, {})
+            }
+            Row {
+                Text(
+                    "Battery",
+                    modifier = Modifier.weight(1f)
+                )
+                Checkbox(true, {})
+            }
+            Row {
+                Text(
+                    "Connection",
+                    modifier = Modifier.weight(1f)
+                )
+                Checkbox(true, {})
+            }
+            HorizontalDivider(Modifier.fillMaxWidth(0.7f).padding(vertical = 15.dp))
+            Row {
+                FilledTonalButton({}) {
+                    Text(
+                        "Falsify\nmy Location",
+                        textAlign = TextAlign.Center
+                    )
+                }
+                Spacer(Modifier.width(30.dp))
 
+                FilledTonalButton({}) {
+                    Text(
+                        "Block\n${user.usr}",
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
             Spacer(Modifier.height(100.dp))
         }
     }
