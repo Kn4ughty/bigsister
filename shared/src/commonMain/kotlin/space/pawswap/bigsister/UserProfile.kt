@@ -117,7 +117,14 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
                     )
                 }
             }
-            Spacer(Modifier.height(100.dp))
+            Spacer(Modifier.height(15.dp))
+            FilledTonalButton({}) {
+                Text(
+                    "Request\nIntroductions",
+                    textAlign = TextAlign.Center
+                )
+            }
+            Spacer(Modifier.height(30.dp))
         }
     }
 }

@@ -27,16 +27,15 @@ fun App(mapElement: @Composable () -> Unit) {
             sheetSwipeEnabled = true,
             sheetContent = {
                 Box(Modifier
-                    .heightIn(max = 600.dp)
                     .animateContentSize()
                 ) {
                     if (uiState.selectedUser == null) {
                         Column(
                             modifier = Modifier
+                                .heightIn(max = 600.dp)
                                 .verticalScroll(rememberScrollState()),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            val dummyUser =
 
                             repeat(10) {
                                 UserListElement(users.elementAt(0), {uiState.selectedUser = users.elementAt(0)})
