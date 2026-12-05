@@ -1,5 +1,6 @@
 package space.pawswap.bigsister
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,26 +67,38 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
                 "Permissions",
                 style = MaterialTheme.typography.labelSmall
             )
-            Row {
+            Row(
+                Modifier.clickable(
+                    onClick = {user.canViewLocation = !user.canViewLocation}
+                )
+            ) {
                 Text(
                     "Location",
                     modifier = Modifier.weight(1f)
                 )
-                Checkbox(true, {})
+                Checkbox(user.canViewLocation, {user.canViewLocation = !user.canViewLocation})
             }
-            Row {
+            Row(
+                Modifier.clickable(
+                    onClick = {user.canViewBattery = !user.canViewBattery}
+                )
+            ) {
                 Text(
                     "Battery",
                     modifier = Modifier.weight(1f)
                 )
-                Checkbox(true, {})
+                Checkbox(user.canViewBattery, {user.canViewBattery = !user.canViewBattery})
             }
-            Row {
+            Row(
+                Modifier.clickable(
+                    onClick = {user.canViewConnection = !user.canViewConnection}
+                )
+            ) {
                 Text(
                     "Connection",
                     modifier = Modifier.weight(1f)
                 )
-                Checkbox(true, {})
+                Checkbox(user.canViewConnection, {user.canViewConnection = !user.canViewConnection})
             }
             HorizontalDivider(Modifier.fillMaxWidth(0.7f).padding(vertical = 15.dp))
             Row {

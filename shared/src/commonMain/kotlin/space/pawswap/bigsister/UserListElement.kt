@@ -24,8 +24,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.MutableStateFlow
 
-data class User(val usr: String, val uuid: String)
-
 @Composable
 fun UserListElement(user: User, onClick: () -> Unit) {
     var clicked by remember { mutableStateOf(false) }

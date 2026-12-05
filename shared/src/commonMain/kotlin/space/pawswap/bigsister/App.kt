@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun App(mapElement: @Composable () -> Unit) {
     val uiState by remember { mutableStateOf(UiState(null)) }
-
+    var users = remember { mutableStateListOf(User("Dummy User", "13254thgbfewty55644t4r3efgthy45", true, true, true,))}
     MaterialTheme {
         BottomSheetScaffold(
             sheetSwipeEnabled = true,
@@ -36,10 +36,10 @@ fun App(mapElement: @Composable () -> Unit) {
                                 .verticalScroll(rememberScrollState()),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            val dummyUser = User("Dummy User", "13254thgbfewty55644t4r3efgthy45")
+                            val dummyUser =
 
                             repeat(10) {
-                                UserListElement(dummyUser, {uiState.selectedUser = dummyUser})
+                                UserListElement(users.elementAt(0), {uiState.selectedUser = users.elementAt(0)})
                                 HorizontalDivider(Modifier.fillMaxWidth(0.6f))
                             }
                         }
