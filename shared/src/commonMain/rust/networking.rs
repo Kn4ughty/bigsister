@@ -259,7 +259,7 @@ mod tests {
             }
         }
 
-        let location_update = client_messaging::LocationUpdate {
+        let location_update = client_messaging::LocationUpdateStruct {
             lat: 41.943321,
             long: -87.676881,
             error: 0.0,

@@ -1,16 +1,19 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import dev.oxikt.gradle.plugin.extensions.useRustUpLinker
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    id("ch.ubique.uniffi.plugin") version "1.3.0"
+    id("dev.oxikt.gradle.plugin") version "1.5.0"
 }
 
 uniffi {
     generateFromLibrary {
         packageName = "space.pawswap.bigsister.rust"
+        addRuntime = true
+        addDependencies = true
     }
 }
 

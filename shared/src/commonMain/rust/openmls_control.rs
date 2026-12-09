@@ -691,7 +691,7 @@ impl Drop for TestingAppState {
 
 #[cfg(test)]
 mod tests {
-    use crate::client_messaging::LocationUpdate;
+    use crate::client_messaging::LocationUpdateStruct;
 
     use super::*;
 
@@ -716,7 +716,7 @@ mod tests {
         let client2 = &TestingAppState::new().app_state;
         make_group_between_two_clients(client1, client2);
 
-        let location_update = LocationUpdate {
+        let location_update = LocationUpdateStruct {
             lat: 12.0,
             long: 12.0,
             error: 0.0,

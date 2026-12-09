@@ -13,7 +13,7 @@ path = "src/commonMain/rust/lib.rs"
 debug = true
 
 [dependencies]
-uniffi = { version = "0.33.0", features = ["tokio"] }
+uniffi = { version = "0.32.0", features = ["tokio"] }
 serde = "1.0"
 serde_cbor = "0.10"
 openmls = "0.9.2"

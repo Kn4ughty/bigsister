@@ -81,7 +81,7 @@ pub type ClientMessageV0 = Versioned<0, ClientMessageVariant>;
 /// The message contained inside an encrypted MLS message
 #[derive(uniffi::Enum, Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub enum ClientMessageVariant {
-    LocationUpdate(LocationUpdate),
+    LocationUpdate(LocationUpdateStruct),
     DisplayNameUpdate(String),
     ProfilePictureUpdate(Vec<u8>),
     #[serde(other)]
@@ -89,7 +89,7 @@ pub enum ClientMessageVariant {
 }
 
 #[derive(uniffi::Record, Debug, Copy, Clone, PartialEq, Deserialize, Serialize)]
-pub struct LocationUpdate {
+pub struct LocationUpdateStruct {
     pub lat: f64,
     pub long: f64,
     /// how much \pm error from the given lat long.
@@ -129,9 +129,14 @@ impl ClientCredential {
         Self(uuid::Uuid::new_v4())
     }
 
-    #[allow(clippy::inherent_to_string)]
-    pub fn to_string(&self) -> String {
+    pub fn into_string(&self) -> String {
         self.0.to_string()
+    }
+}
+
+impl std::fmt::Display for ClientCredential {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
     }
 }
 
