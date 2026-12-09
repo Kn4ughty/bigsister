@@ -31,3 +31,6 @@ refinery = { version = "0.10.0", features = ["rusqlite"] }
 reqwest = "0.13.5"
 url = "2.5.9"
 tokio = { version = "1", features = ["time", "macros", "rt"] }
+
+[dev-dependencies]
+server = { path = "../server" }

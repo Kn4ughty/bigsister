@@ -195,15 +195,6 @@ mod tests {
         openmls_control::{PendingProccessedMessageOutput, TestingAppState},
     };
 
-    fn get_bigsister_address() -> String {
-        let Ok(out) = std::env::var("BIGSISTER_ADDRESS") else {
-            panic!(
-                "BIGSISTER_ADDRESS environment variable not set. Please ensure the server is running, and set it to something like: `BIGSISTER_ADDRESS=http://127.0.0.1:8000`"
-            )
-        };
-        out
-    }
-
     fn make_nm_from_testingappstate(
         t_app_state: &TestingAppState,
         remote_server_url: String,
@@ -220,7 +211,15 @@ mod tests {
 
     #[tokio::test]
     async fn two_clients_talk_over_network() {
-        let remote_server_url = get_bigsister_address();
+        use server;
+        const SERVER_PORT: u16 = 8000;
+        let remote_server_url: String = format!("http://localhost:{}", SERVER_PORT);
+
+        #[allow(
+            clippy::let_underscore_future,
+            reason = "The join handle does not need to be awaited"
+        )]
+        let _ = tokio::spawn(server::rocket(SERVER_PORT).await.launch());
 
         let wrapped_client1 = TestingAppState::new();
         let wrapped_client2 = TestingAppState::new();
