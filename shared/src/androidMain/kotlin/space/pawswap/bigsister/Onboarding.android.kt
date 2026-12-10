@@ -1,13 +1,10 @@
 package space.pawswap.bigsister
 
 import android.Manifest
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,23 +42,20 @@ actual fun PlatformPermissionScreen(canContinue: (Boolean) -> Unit) {
 
     Column(
         modifier = Modifier.padding(25.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ){
-
-
-            Button(
-                onClick = { locationPermissionState.launchPermissionRequest() },
-                enabled = !locationPermissionState.status.isGranted,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Request Location Permission")
-            }
-
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Button(
+            onClick = { locationPermissionState.launchPermissionRequest() },
+            enabled = !locationPermissionState.status.isGranted,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text("Request Location Permission")
+        }
 
         Button(
             onClick = { backgroundLocationPermissionState.launchPermissionRequest() },
             enabled = !backgroundLocationPermissionState.status.isGranted,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text("Request Background Location Permission")
         }
