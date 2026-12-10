@@ -54,6 +54,8 @@ import com.preat.peekaboo.image.picker.SelectionMode
 import com.preat.peekaboo.image.picker.rememberImagePickerLauncher
 import com.preat.peekaboo.image.picker.toImageBitmap
 import org.jetbrains.compose.resources.painterResource
+import space.pawswap.bigsister.ui.theme.AppTheme
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun App(mapElement: @Composable () -> Unit) {
@@ -70,7 +72,7 @@ fun App(mapElement: @Composable () -> Unit) {
             )
         )
     }
-    MaterialTheme {
+    AppTheme {
         BottomSheetScaffold(
             sheetSwipeEnabled = true,
             sheetContent = {
