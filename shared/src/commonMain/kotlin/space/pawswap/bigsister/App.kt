@@ -101,81 +101,7 @@ fun App(mapElement: @Composable () -> Unit) {
                         contentDescription = "A Settings Cog Wheel Icon"
                     )
                 }
-                Row(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 75.dp),
-                    verticalAlignment = Alignment.Bottom
-                ) {
-                    Column {
-                        AnimatedVisibility(
-                            visible = (uiState.userAddType == UserAddType.Choosing)
-
-                        ) {
-                            Column {
-                                FilledIconButton({}) {
-                                    Icon(
-                                        painterResource(Res.drawable.text_field),
-                                        contentDescription = "A Text Field Icon"
-                                    )
-                                }
-                                FilledIconButton({}) {
-                                    Icon(
-                                        painterResource(Res.drawable.camera),
-                                        contentDescription = "A Camera Icon"
-                                    )
-                                }
-                            }
-                        }
-                        FilledIconButton(
-                            onClick = {
-                                when (uiState.userAddType) {
-                                    null -> {
-                                        uiState.userAddType = UserAddType.Choosing
-                                    }
-
-                                    UserAddType.Choosing -> {
-                                        uiState.userAddType = null
-                                    }
-
-                                    else -> {}
-                                }
-                            },
-                            colors = IconButtonDefaults.filledIconButtonColors()
-                        ) {
-                            Icon(
-                                painterResource(Res.drawable.plus),
-                                contentDescription = "A Plus Icon"
-                            )
-                        }
-                    }
-                    FilledTonalButton(
-                        onClick = { uiState.isSharingRapidly = !uiState.isSharingRapidly },
-                        modifier = Modifier
-                            .size(120.dp),
-                        shape = CircleShape,
-                        colors = if (uiState.isSharingRapidly) {
-                            ButtonDefaults.buttonColors()
-                        } else {
-                            ButtonDefaults.filledTonalButtonColors()
-                        }
-                    ) {
-                        Text(
-                            if (uiState.isSharingRapidly) {
-                                "Stop\nSharing\nRapidly"
-                            } else {
-                                "Share\nRapidly"
-                            },
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                    FilledIconButton({}) {
-                        Icon(
-                            painterResource(Res.drawable.share),
-                            contentDescription = "A Share Icon"
-                        )
-                    }
-                }
+                HomeRow(Modifier.align(Alignment.BottomCenter), uiState)
             }
         }
         AnimatedVisibility(
@@ -300,4 +226,82 @@ fun UserList(users: SnapshotStateList<User>, selectUser: (Int) -> Unit) {
         }
     }
 
+}
+
+@Composable
+fun HomeRow(modifier: Modifier, uiState: UiState) {
+    Row(
+        modifier = modifier
+            .padding(bottom = 75.dp),
+        verticalAlignment = Alignment.Bottom
+    ) {
+        Column {
+            AnimatedVisibility(
+                visible = (uiState.userAddType == UserAddType.Choosing)
+
+            ) {
+                Column {
+                    FilledIconButton({}) {
+                        Icon(
+                            painterResource(Res.drawable.text_field),
+                            contentDescription = "A Text Field Icon"
+                        )
+                    }
+                    FilledIconButton({}) {
+                        Icon(
+                            painterResource(Res.drawable.camera),
+                            contentDescription = "A Camera Icon"
+                        )
+                    }
+                }
+            }
+            FilledIconButton(
+                onClick = {
+                    when (uiState.userAddType) {
+                        null -> {
+                            uiState.userAddType = UserAddType.Choosing
+                        }
+
+                        UserAddType.Choosing -> {
+                            uiState.userAddType = null
+                        }
+
+                        else -> {}
+                    }
+                },
+                colors = IconButtonDefaults.filledIconButtonColors()
+            ) {
+                Icon(
+                    painterResource(Res.drawable.plus),
+                    contentDescription = "A Plus Icon"
+                )
+            }
+        }
+        FilledTonalButton(
+            onClick = { uiState.isSharingRapidly = !uiState.isSharingRapidly },
+            modifier = Modifier
+                .size(120.dp),
+            shape = CircleShape,
+            colors = if (uiState.isSharingRapidly) {
+                ButtonDefaults.buttonColors()
+            } else {
+                ButtonDefaults.filledTonalButtonColors()
+            }
+        ) {
+            Text(
+                if (uiState.isSharingRapidly) {
+                    "Stop\nSharing\nRapidly"
+                } else {
+                    "Share\nRapidly"
+                },
+                textAlign = TextAlign.Center
+            )
+        }
+        FilledIconButton({}) {
+            Icon(
+                painterResource(Res.drawable.share),
+                contentDescription = "A Share Icon"
+            )
+        }
+    }
 }
