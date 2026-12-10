@@ -38,6 +38,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -79,20 +80,10 @@ fun App(mapElement: @Composable () -> Unit) {
                         .animateContentSize()
                 ) {
                     if (uiState.selectedUser == null) {
-                        Column(
-                            modifier = Modifier
-                                .heightIn(max = 600.dp)
-                                .verticalScroll(rememberScrollState()),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-
-                            repeat(10) {
-                                UserListElement(
-                                    users.elementAt(0),
-                                    { uiState.selectedUser = users.elementAt(0) })
-                                HorizontalDivider(Modifier.fillMaxWidth(0.6f))
-                            }
-                        }
+                        UserList(
+                            users = users,
+                            selectUser = { userIndex -> uiState.selectedUser = users.elementAt(userIndex)}
+                        )
                     } else {
                         UserProfile(uiState.selectedUser!!, { uiState.selectedUser = null })
                     }
@@ -290,4 +281,23 @@ fun App(mapElement: @Composable () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+fun UserList(users: SnapshotStateList<User>, selectUser: (Int) -> Unit) {
+    Column(
+        modifier = Modifier
+            .heightIn(max = 600.dp)
+            .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        repeat(10) {
+            UserListElement(
+                users.elementAt(0),
+                { selectUser(0) })
+            HorizontalDivider(Modifier.fillMaxWidth(0.6f))
+        }
+    }
+
 }
