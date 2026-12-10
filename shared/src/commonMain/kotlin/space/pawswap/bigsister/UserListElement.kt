@@ -52,3 +52,9 @@ fun UserListElement(user: User, onClick: () -> Unit) {
 
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+fun PreviewUserListElement() {
+        UserListElement(getTestUser(), {})
+}
