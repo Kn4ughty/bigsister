@@ -17,16 +17,17 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import bigsister.shared.generated.resources.Res
+import bigsister.shared.generated.resources.back_arrow
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
@@ -38,7 +39,10 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
             onBackButtonClicked,
             modifier = Modifier.align(Alignment.TopStart).padding(start = 30.dp)
         ) {
-            Text("<")
+            Icon(
+                painterResource(Res.drawable.back_arrow),
+                contentDescription = "A Back Arrow"
+            )
         }
         Column(
             modifier = Modifier.fillMaxWidth(0.8f),
