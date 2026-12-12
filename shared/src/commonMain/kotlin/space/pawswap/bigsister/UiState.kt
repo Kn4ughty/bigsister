@@ -1,5 +1,6 @@
 package space.pawswap.bigsister
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 
@@ -7,13 +8,15 @@ data class UiState(
     var mutableSelectedUser: MutableState<User?>,
     var mutableIsSharingRapidly: MutableState<Boolean>,
     var mutableUserAddType: MutableState<UserAddType?>,
-    var mutableIsInSettings: MutableState<Boolean>
+    var mutableIsInSettings: MutableState<Boolean>,
+    var uriTextFieldState: TextFieldState
 ) {
     constructor(selectedUser: User?) : this(
         mutableStateOf(selectedUser),
         mutableStateOf(false),
         mutableStateOf(null),
-        mutableStateOf(false)
+        mutableStateOf(false),
+        TextFieldState()
     )
 
     var selectedUser get() = mutableSelectedUser.value

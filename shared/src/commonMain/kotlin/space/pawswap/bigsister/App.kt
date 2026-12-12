@@ -3,14 +3,18 @@ package space.pawswap.bigsister
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetScaffold
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
@@ -33,15 +38,12 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import bigsister.shared.generated.resources.Res
@@ -50,10 +52,6 @@ import bigsister.shared.generated.resources.settings
 import bigsister.shared.generated.resources.share
 import bigsister.shared.generated.resources.camera
 import bigsister.shared.generated.resources.text_field
-import bigsister.shared.generated.resources.back_arrow
-import com.preat.peekaboo.image.picker.SelectionMode
-import com.preat.peekaboo.image.picker.rememberImagePickerLauncher
-import com.preat.peekaboo.image.picker.toImageBitmap
 import org.jetbrains.compose.resources.painterResource
 import space.pawswap.bigsister.ui.theme.AppTheme
 
@@ -103,7 +101,45 @@ fun App(mapElement: @Composable () -> Unit) {
                         contentDescription = "A Settings Cog Wheel Icon"
                     )
                 }
+
                 HomeRow(Modifier.align(Alignment.BottomCenter), uiState)
+
+                AnimatedVisibility(
+                    visible = uiState.userAddType == UserAddType.URI,
+                    modifier = Modifier.align(Alignment.Center),
+                    enter = slideInVertically(),
+                    exit = slideOutVertically()
+                ) {
+                    Card(
+                        Modifier.fillMaxWidth(0.8f).align(Alignment.Center),
+                        shape = MaterialTheme.shapes.extraExtraLarge
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(15.dp).fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                "Add Friend by ID",
+                                style = MaterialTheme.typography.displaySmall,
+                                modifier = Modifier.padding(vertical = 15.dp)
+                            )
+                            Text(
+                                "This should be sent over an existing trusted communication channel.",
+                                modifier = Modifier.padding(start = 17.dp)
+                            )
+                            Spacer(Modifier.height(60.dp))
+                            OutlinedTextField(
+                                uiState.uriTextFieldState,
+                                modifier = Modifier.padding(vertical = 30.dp),
+                                placeholder = {Text("Bigsister://[...]")}
+                            )
+
+                            Button({}) {
+                                Text("Submit")
+                            }
+                        }
+                    }
+                }
             }
         }
         AnimatedVisibility(
@@ -148,13 +184,13 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
 
             ) {
                 Column {
-                    FilledIconButton({}) {
+                    FilledIconButton({uiState.userAddType = UserAddType.URI}) {
                         Icon(
                             painterResource(Res.drawable.text_field),
                             contentDescription = "A Text Field Icon"
                         )
                     }
-                    FilledIconButton({}) {
+                    FilledIconButton({uiState.userAddType = UserAddType.QR}) {
                         Icon(
                             painterResource(Res.drawable.camera),
                             contentDescription = "A Camera Icon"
