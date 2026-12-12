@@ -40,6 +40,8 @@ actual fun PlatformPermissionScreen(canContinue: (Boolean) -> Unit) {
             updateCanContinue()
         }
 
+    updateCanContinue()
+
     Column(
         modifier = Modifier.padding(25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

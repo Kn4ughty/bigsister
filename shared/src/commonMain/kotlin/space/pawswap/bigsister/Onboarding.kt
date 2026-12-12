@@ -5,15 +5,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.Alignment
@@ -24,11 +28,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import space.pawswap.bigsister.ui.theme.AppTheme
 
+
+// https://uxcam.com/blog/10-apps-with-great-user-onboarding/
+
 @Composable
 fun OnboardingScreen(onboardingState: OnboardingState) {
     val gotoNext = {
         onboardingState.screenNumber += 1
         onboardingState.canContinue = false
+        if (onboardingState.screenNumber == 5) {
+            onboardingState.completed = true;
+        }
     }
 
     Column(
@@ -48,6 +58,9 @@ fun OnboardingScreen(onboardingState: OnboardingState) {
         when (onboardingState.screenNumber) {
             0 -> WelcomeScreen(onboardingState)
             1 -> PermissionsScreen(onboardingState)
+            2 -> ProfileSetup(onboardingState)
+            3 -> ServerSetup(onboardingState)
+            4 -> FinishedSetup(onboardingState)
         }
 
         ContinueButton(gotoNext, onboardingState.canContinue)
@@ -96,19 +109,18 @@ fun ProgressionDots(count: Int, completed: Int, modifier: Modifier = Modifier) {
     ) {
         repeat(
             count,
-            { n ->
-                val col =
-                    if (n == completed) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.outline
-                Box(
-                    modifier =
-                        Modifier.clip(MaterialTheme.shapes.small)
-                            .background(col)
-                            .width(10.dp)
-                            .height(10.dp),
-                )
-            },
-        )
+        ) { n ->
+            val col =
+                if (n == completed) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.outline
+            Box(
+                modifier =
+                    Modifier.clip(MaterialTheme.shapes.small)
+                        .background(col)
+                        .width(10.dp)
+                        .height(10.dp),
+            )
+        }
     }
 }
 
@@ -187,3 +199,76 @@ fun PreviewPermissionsScreen() {
 }
 
 @Composable expect fun PlatformPermissionScreen(canContinue: (Boolean) -> Unit)
+
+@Composable
+fun ProfileSetup(onboardingState: OnboardingState) {
+    onboardingState.canContinue = true
+    Text("Profile setup page (todo)", color = MaterialTheme.colorScheme.onSurface)
+}
+
+@Preview(showBackground = true, device = "id:pixel_9")
+@Composable
+fun PreviewProfileScreen() {
+    AppTheme {
+        OnboardingScreen(
+            onboardingState = OnboardingState().copy(mutableScreenNumber = mutableIntStateOf(2)),
+        )
+    }
+}
+
+@Composable
+fun ServerSetup(onboardingState: OnboardingState) {
+    onboardingState.canContinue = true
+    Column(
+        modifier = Modifier.padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            "Please enter the URL for your delivery server.\n\n" +
+                "Unless you have a specific reason for changing it, you should leave it as the default",
+            textAlign = TextAlign.Left,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Spacer(modifier = Modifier.height(30.dp))
+        TextField(
+            state = rememberTextFieldState(initialText = "https://bigsister.pawswap.space"),
+            lineLimits = TextFieldLineLimits.SingleLine,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Preview(showBackground = true, device = "id:pixel_9")
+@Composable
+fun PreviewServerSetup() {
+    AppTheme(darkTheme = true) {
+        OnboardingScreen(
+            onboardingState = OnboardingState().copy(mutableScreenNumber = mutableIntStateOf(3)),
+        )
+    }
+}
+
+@Composable
+fun FinishedSetup(onboardingState: OnboardingState) {
+    onboardingState.canContinue = true
+    Column(
+        modifier = Modifier.padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text("You're all set up!\nEnjoy!",
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Preview(showBackground = true, device = "id:pixel_9")
+@Composable
+fun PreviewFinishedSetup() {
+    AppTheme(darkTheme = true) {
+        OnboardingScreen(
+            onboardingState = OnboardingState().copy(mutableScreenNumber = mutableIntStateOf(4)),
+        )
+    }
+}
