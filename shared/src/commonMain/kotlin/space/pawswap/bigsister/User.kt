@@ -31,5 +31,10 @@ data class User(
 
     var canViewConnection get() = mutableCanViewConnection.value
         set(value) {mutableCanViewConnection.value = value}
+
+}
+
+fun getTestUser(): User {
+    return User("Dummy User", "13254thgbfewty55644t4r3efgthy45", true, true, true,)
 }
 
