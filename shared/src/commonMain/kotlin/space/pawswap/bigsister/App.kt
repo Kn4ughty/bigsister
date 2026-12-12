@@ -6,32 +6,23 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -47,10 +38,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import bigsister.shared.generated.resources.Res
+import bigsister.shared.generated.resources.camera
 import bigsister.shared.generated.resources.plus
 import bigsister.shared.generated.resources.settings
 import bigsister.shared.generated.resources.share
-import bigsister.shared.generated.resources.camera
 import bigsister.shared.generated.resources.text_field
 import org.jetbrains.compose.resources.painterResource
 import space.pawswap.bigsister.ui.theme.AppTheme
@@ -60,6 +51,8 @@ import space.pawswap.bigsister.ui.theme.AppTheme
 fun App(mapElement: @Composable () -> Unit) {
     val uiState by remember { mutableStateOf(UiState(null)) }
     val configState by remember { mutableStateOf(ConfigState()) }
+    val onboardingState by remember { mutableStateOf(OnboardingState()) }
+
     var users = remember {
         mutableStateListOf(
             User(
@@ -68,86 +61,93 @@ fun App(mapElement: @Composable () -> Unit) {
                 true,
                 true,
                 true,
-            )
+            ),
         )
     }
+
     AppTheme {
-        BottomSheetScaffold(
-            sheetSwipeEnabled = true,
-            sheetContent = {
-                Box(
-                    Modifier
-                        .animateContentSize()
-                ) {
-                    if (uiState.selectedUser == null) {
-                        UserList(
-                            users = users,
-                            selectUser = { userIndex -> uiState.selectedUser = users.elementAt(userIndex)}
-                        )
-                    } else {
-                        UserProfile(uiState.selectedUser!!, { uiState.selectedUser = null })
-                    }
-                }
-            }
-        ) {
-            Box {
-                mapElement()
-                FilledIconButton(
-                    { uiState.isInSettings = !uiState.isInSettings },
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 50.dp, end = 15.dp)
-                ) {
-                    Icon(
-                        painterResource(Res.drawable.settings),
-                        contentDescription = "A Settings Cog Wheel Icon"
-                    )
-                }
-
-                HomeRow(Modifier.align(Alignment.BottomCenter), uiState)
-
-                AnimatedVisibility(
-                    visible = uiState.userAddType == UserAddType.URI,
-                    modifier = Modifier.align(Alignment.Center),
-                    enter = slideInVertically(),
-                    exit = slideOutVertically()
-                ) {
-                    Card(
-                        Modifier.fillMaxWidth(0.8f).align(Alignment.Center),
-                        shape = MaterialTheme.shapes.extraExtraLarge
+        if (!onboardingState.completed) {
+            OnboardingScreen(onboardingState)
+        } else {
+            BottomSheetScaffold(
+                sheetSwipeEnabled = true,
+                sheetContent = {
+                    Box(
+                        Modifier.animateContentSize(),
                     ) {
-                        Column(
-                            modifier = Modifier.padding(15.dp).fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                "Add Friend by ID",
-                                style = MaterialTheme.typography.displaySmall,
-                                modifier = Modifier.padding(vertical = 15.dp)
+                        if (uiState.selectedUser == null) {
+                            UserList(
+                                users = users,
+                                selectUser = { userIndex ->
+                                    uiState.selectedUser = users.elementAt(userIndex)
+                                },
                             )
-                            Text(
-                                "This should be sent over an existing trusted communication channel.",
-                                modifier = Modifier.padding(start = 17.dp)
-                            )
-                            Spacer(Modifier.height(60.dp))
-                            OutlinedTextField(
-                                uiState.uriTextFieldState,
-                                modifier = Modifier.padding(vertical = 30.dp),
-                                placeholder = {Text("Bigsister://[...]")}
-                            )
+                        } else {
+                            UserProfile(uiState.selectedUser!!, { uiState.selectedUser = null })
+                        }
+                    }
+                },
+            ) {
+                Box {
+                    mapElement()
+                    FilledIconButton(
+                        { uiState.isInSettings = !uiState.isInSettings },
+                        modifier =
+                            Modifier.align(Alignment.TopEnd).padding(top = 50.dp, end = 15.dp),
+                    ) {
+                        Icon(
+                            painterResource(Res.drawable.settings),
+                            contentDescription = "A Settings Cog Wheel Icon",
+                        )
+                    }
 
-                            Button({}) {
-                                Text("Submit")
+                    HomeRow(Modifier.align(Alignment.BottomCenter), uiState)
+
+                    AnimatedVisibility(
+                        visible = uiState.userAddType == UserAddType.URI,
+                        modifier = Modifier.align(Alignment.Center),
+                        enter = slideInVertically(),
+                        exit = slideOutVertically(),
+                    ) {
+                        Card(
+                            Modifier.fillMaxWidth(0.8f).align(Alignment.Center),
+                            shape = MaterialTheme.shapes.extraExtraLarge,
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(15.dp).fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Text(
+                                    "Add Friend by ID",
+                                    style = MaterialTheme.typography.displaySmall,
+                                    modifier = Modifier.padding(vertical = 15.dp),
+                                )
+                                Text(
+                                    "This should be sent over an existing trusted communication channel.",
+                                    modifier = Modifier.padding(start = 17.dp),
+                                )
+                                Spacer(Modifier.height(60.dp))
+                                OutlinedTextField(
+                                    uiState.uriTextFieldState,
+                                    modifier = Modifier.padding(vertical = 30.dp),
+                                    placeholder = { Text("Bigsister://[...]") },
+                                )
+
+                                Button({}) {
+                                    Text("Submit")
+                                }
                             }
                         }
                     }
                 }
             }
-        }
-        AnimatedVisibility(
-            visible = uiState.isInSettings,
-            enter = slideInHorizontally { a -> a },
-            exit = slideOutHorizontally { a -> a }
-        ) {
-            SettingsPage(configState, {uiState.isInSettings = false})
+            AnimatedVisibility(
+                visible = uiState.isInSettings,
+                enter = slideInHorizontally { a -> a },
+                exit = slideOutHorizontally { a -> a },
+            ) {
+                SettingsPage(configState, { uiState.isInSettings = false })
+            }
         }
     }
 }
@@ -155,45 +155,40 @@ fun App(mapElement: @Composable () -> Unit) {
 @Composable
 fun UserList(users: SnapshotStateList<User>, selectUser: (Int) -> Unit) {
     Column(
-        modifier = Modifier
-            .heightIn(max = 600.dp)
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.heightIn(max = 600.dp).verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-
         repeat(10) {
             UserListElement(
                 users.elementAt(0),
-                { selectUser(0) })
+                { selectUser(0) },
+            )
             HorizontalDivider(Modifier.fillMaxWidth(0.6f))
         }
     }
-
 }
 
 @Composable
 fun HomeRow(modifier: Modifier, uiState: UiState) {
     Row(
-        modifier = modifier
-            .padding(bottom = 75.dp),
-        verticalAlignment = Alignment.Bottom
+        modifier = modifier.padding(bottom = 75.dp),
+        verticalAlignment = Alignment.Bottom,
     ) {
         Column {
             AnimatedVisibility(
-                visible = (uiState.userAddType == UserAddType.Choosing)
-
+                visible = (uiState.userAddType == UserAddType.Choosing),
             ) {
                 Column {
-                    FilledIconButton({uiState.userAddType = UserAddType.URI}) {
+                    FilledIconButton({ uiState.userAddType = UserAddType.URI }) {
                         Icon(
                             painterResource(Res.drawable.text_field),
-                            contentDescription = "A Text Field Icon"
+                            contentDescription = "A Text Field Icon",
                         )
                     }
-                    FilledIconButton({uiState.userAddType = UserAddType.QR}) {
+                    FilledIconButton({ uiState.userAddType = UserAddType.QR }) {
                         Icon(
                             painterResource(Res.drawable.camera),
-                            contentDescription = "A Camera Icon"
+                            contentDescription = "A Camera Icon",
                         )
                     }
                 }
@@ -212,24 +207,24 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
                         else -> {}
                     }
                 },
-                colors = IconButtonDefaults.filledIconButtonColors()
+                colors = IconButtonDefaults.filledIconButtonColors(),
             ) {
                 Icon(
                     painterResource(Res.drawable.plus),
-                    contentDescription = "A Plus Icon"
+                    contentDescription = "A Plus Icon",
                 )
             }
         }
         FilledTonalButton(
             onClick = { uiState.isSharingRapidly = !uiState.isSharingRapidly },
-            modifier = Modifier
-                .size(120.dp),
+            modifier = Modifier.size(120.dp),
             shape = CircleShape,
-            colors = if (uiState.isSharingRapidly) {
-                ButtonDefaults.buttonColors()
-            } else {
-                ButtonDefaults.filledTonalButtonColors()
-            }
+            colors =
+                if (uiState.isSharingRapidly) {
+                    ButtonDefaults.buttonColors()
+                } else {
+                    ButtonDefaults.filledTonalButtonColors()
+                },
         ) {
             Text(
                 if (uiState.isSharingRapidly) {
@@ -237,13 +232,13 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
                 } else {
                     "Share\nRapidly"
                 },
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
         FilledIconButton({}) {
             Icon(
                 painterResource(Res.drawable.share),
-                contentDescription = "A Share Icon"
+                contentDescription = "A Share Icon",
             )
         }
     }

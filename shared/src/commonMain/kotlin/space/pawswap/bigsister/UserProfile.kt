@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import bigsister.shared.generated.resources.Res
 import bigsister.shared.generated.resources.back_arrow
 import org.jetbrains.compose.resources.painterResource
+import space.pawswap.bigsister.ui.theme.AppTheme
 
 @Composable
 fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
