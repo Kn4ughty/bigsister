@@ -15,9 +15,6 @@ uniffi {
 }
 
 kotlin {
-
-    //    jvmToolchain(17)
-
     listOf(
             iosArm64(),
             iosSimulatorArm64(),
@@ -28,10 +25,14 @@ kotlin {
                 isStatic = true
             }
         }
+
     android {
         namespace = "space.pawswap.bigsister.shared"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // this page said to add this
+        // https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html#resources-in-an-android-library-target
+        androidResources.enable = true
         compilerOptions {
             jvmTarget = JvmTarget.JVM_17
         }

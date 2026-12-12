@@ -149,14 +149,15 @@ fun WelcomeScreen(onboardingState: OnboardingState, modifier: Modifier = Modifie
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            "Welcome to BigSister!",
+            "Welcome to Big Sister!",
             style = MaterialTheme.typography.displayLargeEmphasized,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
+        Spacer(modifier = Modifier.height(50.dp))
         Text(
             "You're in safe paws",
-            style = MaterialTheme.typography.displaySmallEmphasized,
+            style = MaterialTheme.typography.titleLargeEmphasized,
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
