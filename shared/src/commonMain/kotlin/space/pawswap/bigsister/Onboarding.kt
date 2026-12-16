@@ -15,9 +15,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.Alignment
@@ -26,6 +30,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import bigsister.shared.generated.resources.Res
+import bigsister.shared.generated.resources.onboarding_continue_button
+import bigsister.shared.generated.resources.onboarding_delivery_server_instruction
+import bigsister.shared.generated.resources.onboarding_finished
+import bigsister.shared.generated.resources.onboarding_welcome_subtext
+import bigsister.shared.generated.resources.onboarding_welcome_text
+import org.jetbrains.compose.resources.stringResource
 import space.pawswap.bigsister.ui.theme.AppTheme
 
 
@@ -54,6 +65,7 @@ fun OnboardingScreen(onboardingState: OnboardingState) {
             onboardingState.screenNumber,
             modifier = Modifier.fillMaxWidth().padding(10.dp),
         )
+
 
         when (onboardingState.screenNumber) {
             0 -> WelcomeScreen(onboardingState)
@@ -91,7 +103,7 @@ fun ContinueButton(onClick: () -> Unit, enabled: Boolean) {
         modifier = Modifier.padding(20.dp).fillMaxWidth(),
     ) {
         Text(
-            "Continue",
+            stringResource(Res.string.onboarding_continue_button),
             style = MaterialTheme.typography.headlineMedium,
             color =
                 if (enabled) MaterialTheme.colorScheme.onPrimary
@@ -100,6 +112,7 @@ fun ContinueButton(onClick: () -> Unit, enabled: Boolean) {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ProgressionDots(count: Int, completed: Int, modifier: Modifier = Modifier) {
     Row(
@@ -115,7 +128,7 @@ fun ProgressionDots(count: Int, completed: Int, modifier: Modifier = Modifier) {
                 else MaterialTheme.colorScheme.outline
             Box(
                 modifier =
-                    Modifier.clip(MaterialTheme.shapes.small)
+                    Modifier.clip(shape = MaterialShapes.Pentagon.toShape())
                         .background(col)
                         .width(10.dp)
                         .height(10.dp),
@@ -149,14 +162,14 @@ fun WelcomeScreen(onboardingState: OnboardingState, modifier: Modifier = Modifie
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            "Welcome to Big Sister!",
+            stringResource(Res.string.onboarding_welcome_text),
             style = MaterialTheme.typography.displayLargeEmphasized,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(50.dp))
         Text(
-            "You're in safe paws",
+            stringResource(Res.string.onboarding_welcome_subtext),
             style = MaterialTheme.typography.titleLargeEmphasized,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -225,8 +238,7 @@ fun ServerSetup(onboardingState: OnboardingState) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            "Please enter the URL for your delivery server.\n\n" +
-                "Unless you have a specific reason for changing it, you should leave it as the default",
+            stringResource(Res.string.onboarding_delivery_server_instruction),
             textAlign = TextAlign.Left,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -256,7 +268,8 @@ fun FinishedSetup(onboardingState: OnboardingState) {
         modifier = Modifier.padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("You're all set up!\nEnjoy!",
+        Text(
+            stringResource(Res.string.onboarding_finished),
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center

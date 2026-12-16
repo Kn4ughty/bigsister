@@ -38,12 +38,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import bigsister.shared.generated.resources.Res
+import bigsister.shared.generated.resources.add_friend_by_id
 import bigsister.shared.generated.resources.camera
+import bigsister.shared.generated.resources.icon_button_add_user_by_scan
+import bigsister.shared.generated.resources.icon_button_add_user_by_uri
+import bigsister.shared.generated.resources.icon_button_expand_add_user_menu
+import bigsister.shared.generated.resources.icon_button_settings
+import bigsister.shared.generated.resources.icon_button_share_yourself
 import bigsister.shared.generated.resources.plus
 import bigsister.shared.generated.resources.settings
 import bigsister.shared.generated.resources.share
+import bigsister.shared.generated.resources.start_sharing_rapidly
+import bigsister.shared.generated.resources.stop_sharing_rapidly
 import bigsister.shared.generated.resources.text_field
+import bigsister.shared.generated.resources.this_should_be_sent_over_an_existing_secure_communication_channel
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import space.pawswap.bigsister.ui.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -97,7 +107,7 @@ fun App(mapElement: @Composable () -> Unit) {
                     ) {
                         Icon(
                             painterResource(Res.drawable.settings),
-                            contentDescription = "A Settings Cog Wheel Icon",
+                            contentDescription = stringResource(Res.string.icon_button_settings),
                         )
                     }
 
@@ -118,12 +128,12 @@ fun App(mapElement: @Composable () -> Unit) {
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Text(
-                                    "Add Friend by ID",
+                                    stringResource(Res.string.add_friend_by_id),
                                     style = MaterialTheme.typography.displaySmall,
                                     modifier = Modifier.padding(vertical = 15.dp),
                                 )
                                 Text(
-                                    "This should be sent over an existing trusted communication channel.",
+                                    stringResource(Res.string.this_should_be_sent_over_an_existing_secure_communication_channel),
                                     modifier = Modifier.padding(start = 17.dp),
                                 )
                                 Spacer(Modifier.height(60.dp))
@@ -182,13 +192,13 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
                     FilledIconButton({ uiState.userAddType = UserAddType.URI }) {
                         Icon(
                             painterResource(Res.drawable.text_field),
-                            contentDescription = "A Text Field Icon",
+                            contentDescription = stringResource(Res.string.icon_button_add_user_by_uri),
                         )
                     }
                     FilledIconButton({ uiState.userAddType = UserAddType.QR }) {
                         Icon(
                             painterResource(Res.drawable.camera),
-                            contentDescription = "A Camera Icon",
+                            contentDescription = stringResource(Res.string.icon_button_add_user_by_scan),
                         )
                     }
                 }
@@ -211,7 +221,7 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
             ) {
                 Icon(
                     painterResource(Res.drawable.plus),
-                    contentDescription = "A Plus Icon",
+                    contentDescription = stringResource(Res.string.icon_button_expand_add_user_menu),
                 )
             }
         }
@@ -228,9 +238,9 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
         ) {
             Text(
                 if (uiState.isSharingRapidly) {
-                    "Stop\nSharing\nRapidly"
+                    stringResource(Res.string.stop_sharing_rapidly)
                 } else {
-                    "Share\nRapidly"
+                    stringResource(Res.string.start_sharing_rapidly)
                 },
                 textAlign = TextAlign.Center,
             )
@@ -238,7 +248,7 @@ fun HomeRow(modifier: Modifier, uiState: UiState) {
         FilledIconButton({}) {
             Icon(
                 painterResource(Res.drawable.share),
-                contentDescription = "A Share Icon",
+                contentDescription = stringResource(Res.string.icon_button_share_yourself),
             )
         }
     }

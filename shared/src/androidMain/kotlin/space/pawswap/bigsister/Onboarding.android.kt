@@ -14,6 +14,10 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionState
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
+import bigsister.shared.generated.resources.Res
+import bigsister.shared.generated.resources.onboarding_permission_location
+import bigsister.shared.generated.resources.onboarding_permission_location_background
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -51,7 +55,7 @@ actual fun PlatformPermissionScreen(canContinue: (Boolean) -> Unit) {
             enabled = !locationPermissionState.status.isGranted,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Request Location Permission")
+            Text(stringResource(Res.string.onboarding_permission_location))
         }
 
         Button(
@@ -59,7 +63,7 @@ actual fun PlatformPermissionScreen(canContinue: (Boolean) -> Unit) {
             enabled = !backgroundLocationPermissionState.status.isGranted,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Request Background Location Permission")
+            Text(stringResource(Res.string.onboarding_permission_location_background))
         }
     }
 }

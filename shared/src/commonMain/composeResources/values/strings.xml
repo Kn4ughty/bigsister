@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">Big Sister</string>
+
+
+    <!-- Onboarding strings -->
+    <string name="onboarding_continue_button">Continue</string>
+
+    <string name="onboarding_welcome_text">Welcome to Big Sister!</string>
+    <string name="onboarding_welcome_subtext">You're in safe paws</string>
+
+    <string name="onboarding_permission_location">Request Location Permission</string>
+    <string name="onboarding_permission_location_background">Request Background Location Permission</string>
+
+    <string name="onboarding_delivery_server_instruction">Please enter the URL for your delivery server.\n\nUnless you have a specific reason for changing it, you should leave it as the default</string>
+
+    <string name="onboarding_finished">You're all set up!\nEnjoy!</string>
+
+    <!-- Main app page-->
+    <string name="add_friend_by_id">Add Friend by ID</string>
+    <string name="this_should_be_sent_over_an_existing_secure_communication_channel">Add Friend by ID</string>
+    <string name="stop_sharing_rapidly">Stop\nSharing\nRapidly</string>
+    <string name="start_sharing_rapidly">Share\nRapidly</string>
+
+        <!-- Icon Buttons Content Descriptions -->
+        <string name="icon_button_settings">Open settings</string>
+        <string name="icon_button_add_user_by_uri">Add user by URI</string>
+        <string name="icon_button_add_user_by_scan">Add user by scanning QR code</string>
+        <string name="icon_button_expand_add_user_menu">Expand add user by method menu</string>
+        <string name="icon_button_share_yourself">Share your location with a new person</string>
+
+
+    <!-- Settings Page stuff-->
+    <string name="settings_back_button">Close settings</string>
+    <string name="settings_your_pfp">Your profile picture</string>
+    <string name="settings_display_name_edit_label">Display Name</string>
+    <string name="settings_transmission_period">Transmission period for updates</string>
+    <string name="settings_transmission_period_units">Seconds</string>
+    <string name="settings_visible_in_introductions">Visible in introductions</string>
+
+    <!-- User Profile -->
+    <string name="user_profile_close">Close user profile</string>
+
+    <string name="user_profile_share_permission_heading">Permissions</string>
+
+    <string name="user_profile_share_location_checkbox_label">Location</string>
+    <string name="user_profile_share_battery_checkbox_label">Battery</string>
+    <string name="user_profile_share_connection_checkbox_label">Connection</string>
+
+    <string name="user_profile_falsify_location">Falsify\nmy Location</string>
+    <string name="user_profile_block_user">Block\n %1$s</string>
+    <string name="user_profile_request_introductions">Request Introductions</string>
+
+
+</resources>
