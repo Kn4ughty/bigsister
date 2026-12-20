@@ -4,7 +4,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 
 data class User(
-    val usr: String,
+    var usr: String,
     val uuid: String,
     var mutableCanViewLocation: MutableState<Boolean>,
     var mutableCanViewBattery: MutableState<Boolean>,

@@ -31,6 +31,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
@@ -43,16 +44,18 @@ import bigsister.shared.generated.resources.plus
 import bigsister.shared.generated.resources.settings
 import bigsister.shared.generated.resources.share
 import bigsister.shared.generated.resources.text_field
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import space.pawswap.bigsister.ui.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun App(mapElement: @Composable () -> Unit) {
+fun App(mapElement: @Composable () -> Unit, backHandler: @Composable (() -> Unit) -> Unit) {
     val uiState by remember { mutableStateOf(UiState(null)) }
     val configState by remember { mutableStateOf(ConfigState()) }
     val onboardingState by remember { mutableStateOf(OnboardingState()) }
-
+    val bottomSheetScaffoldState = rememberBottomSheetScaffoldState()
     var users = remember {
         mutableStateListOf(
             User(
@@ -64,6 +67,21 @@ fun App(mapElement: @Composable () -> Unit) {
             ),
         )
     }
+    val coroutineScope = rememberCoroutineScope()
+    backHandler(
+        {
+            if (uiState.isInSettings) {
+                uiState.isInSettings = false
+            }
+            else if (uiState.userAddType != UserAddType.Choosing && uiState.userAddType != null) {
+                uiState.userAddType = null
+            }
+            else if (uiState.selectedUser != null) {
+                uiState.selectedUser = null
+            }
+
+        }
+    )
 
     AppTheme {
         if (!onboardingState.completed) {

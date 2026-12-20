@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import de.afarber.openmapview.CameraPosition
 import de.afarber.openmapview.LatLng
 import de.afarber.openmapview.compose.OpenMap
@@ -41,6 +44,12 @@ fun AndroidApp() {
             OpenMap(
                 modifier = Modifier.fillMaxSize(),
                 cameraPositionState = cameraPositionState
+            )
+        },
+        { onBackCompleted ->
+            NavigationBackHandler(
+                state = rememberNavigationEventState(NavigationEventInfo.None),
+                onBackCompleted = onBackCompleted
             )
         }
     )
