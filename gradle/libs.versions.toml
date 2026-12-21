@@ -14,8 +14,12 @@ composeMultiplatform = "1.12.2"
 junit = "4.13.2"
 kotlin = "2.4.21"
 material3 = "1.12.0-alpha03"
+openmapview = "0.30.4"
+openmapviewVersion = "0.30.4"
+peekabooVersion = "0.5.2"
 
 [libraries]
+androidx-activity = { module = "androidx.activity:activity", version.ref = "androidx-activity" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 junit = { module = "junit:junit", version.ref = "junit" }
@@ -34,6 +38,10 @@ compose-material3 = { module = "org.jetbrains.compose.material3:material3", vers
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
+openmapview = { module = "de.afarber:openmapview", version.ref = "openmapviewVersion" }
+openmapview-compose = { module = "de.afarber:openmapview-compose", version.ref = "openmapviewVersion" }
+peekaboo-image-picker = { module = "io.github.onseok:peekaboo-image-picker", version.ref = "peekabooVersion" }
+peekaboo-ui = { module = "io.github.onseok:peekaboo-ui", version.ref = "peekabooVersion" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
