@@ -1,6 +1,7 @@
 package space.pawswap.bigsister
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -32,10 +33,17 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import bigsister.shared.generated.resources.Res
 import bigsister.shared.generated.resources.back_arrow
+import bigsister.shared.generated.resources.settings_back_button
+import bigsister.shared.generated.resources.settings_display_name_edit_label
+import bigsister.shared.generated.resources.settings_transmission_period
+import bigsister.shared.generated.resources.settings_transmission_period_units
+import bigsister.shared.generated.resources.settings_visible_in_introductions
+import bigsister.shared.generated.resources.settings_your_pfp
 import com.preat.peekaboo.image.picker.SelectionMode
 import com.preat.peekaboo.image.picker.rememberImagePickerLauncher
 import com.preat.peekaboo.image.picker.toImageBitmap
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,7 +59,7 @@ fun SettingsPage(configState: ConfigState, closeSettings: () -> Unit) {
             ) {
                 Icon(
                     painterResource(Res.drawable.back_arrow),
-                    contentDescription = "A Back Arrow Icon"
+                    contentDescription = stringResource(Res.string.settings_back_button)
                 )
             }
             Column(
@@ -80,14 +88,14 @@ fun SettingsPage(configState: ConfigState, closeSettings: () -> Unit) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 Image(
                                     img,
-                                    contentDescription = "Your Profile Picture!",
+                                    contentDescription = stringResource(Res.string.settings_your_pfp),
                                     contentScale = if (img.width > img.height) {ContentScale.FillHeight} else {ContentScale.FillWidth}
                                 )
                             }
                         }
                     }
                     Text(
-                        "Username",
+                        stringResource(Res.string.settings_display_name_edit_label),
                         style = MaterialTheme.typography.labelSmall
                     )
                     OutlinedTextField(configState.textFieldState)
@@ -96,7 +104,10 @@ fun SettingsPage(configState: ConfigState, closeSettings: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(vertical = 15.dp)
                 ) {
-                    Text("Transmission Period", modifier = Modifier.weight(10f))
+                    Text(
+                        stringResource(Res.string.settings_transmission_period),
+                        modifier = Modifier.weight(10f)
+                    )
                     ExposedDropdownMenuBox(
                         expanded = configState.transmissionPeriodBoxExpanded,
                         onExpandedChange = { configState.transmissionPeriodBoxExpanded = !configState.transmissionPeriodBoxExpanded },
@@ -105,7 +116,7 @@ fun SettingsPage(configState: ConfigState, closeSettings: () -> Unit) {
                         OutlinedTextField(
                             TextFieldState(configState.transmissionPeriodString),
                             readOnly = true,
-                            label = { Text("Seconds") },
+                            label = { Text(stringResource(Res.string.settings_transmission_period_units)) },
                             modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).width(
                                 IntrinsicSize.Min)
                         )
@@ -125,12 +136,15 @@ fun SettingsPage(configState: ConfigState, closeSettings: () -> Unit) {
                         }
                     }
                 }
+
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(vertical = 15.dp)
+                        .clickable(onClick = {configState.visibleInIntroductions = !configState.visibleInIntroductions})
                 ) {
 
-                    Text("Visible in introductions", modifier = Modifier.weight(10f))
+                    // This will definitely need some explanation for what an introduction is added
+                    Text(stringResource(Res.string.settings_visible_in_introductions), modifier = Modifier.weight(10f))
                     Switch(configState.visibleInIntroductions, {configState.visibleInIntroductions = !configState.visibleInIntroductions})
                 }
             }

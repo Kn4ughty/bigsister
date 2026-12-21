@@ -28,7 +28,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import bigsister.shared.generated.resources.Res
 import bigsister.shared.generated.resources.back_arrow
+import bigsister.shared.generated.resources.user_profile_block_user
+import bigsister.shared.generated.resources.user_profile_close
+import bigsister.shared.generated.resources.user_profile_falsify_location
+import bigsister.shared.generated.resources.user_profile_request_introductions
+import bigsister.shared.generated.resources.user_profile_share_battery_checkbox_label
+import bigsister.shared.generated.resources.user_profile_share_connection_checkbox_label
+import bigsister.shared.generated.resources.user_profile_share_location_checkbox_label
+import bigsister.shared.generated.resources.user_profile_share_permission_heading
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import space.pawswap.bigsister.ui.theme.AppTheme
 
 @Composable
@@ -43,7 +52,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
         ) {
             Icon(
                 painterResource(Res.drawable.back_arrow),
-                contentDescription = "A Back Arrow"
+                contentDescription = stringResource(Res.string.user_profile_close)
             )
         }
         Column(
@@ -63,14 +72,15 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
             )
             Spacer(Modifier.height(10.dp))
             Row {
-                Text("Battery")
+                // these are placeholders
+                Text("BATTERY")
                 Spacer(Modifier.width(20.dp))
-                Text("Wireless")
+                Text("WIRELESS")
             }
             HorizontalDivider(Modifier.fillMaxWidth(0.7f).padding(vertical = 15.dp))
             Text(
-                "Permissions",
-                style = MaterialTheme.typography.labelSmall
+                stringResource(Res.string.user_profile_share_permission_heading),
+                style = MaterialTheme.typography.titleMedium
             )
             Row(
                 Modifier.clickable(
@@ -78,7 +88,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
                 )
             ) {
                 Text(
-                    "Location",
+                    stringResource(Res.string.user_profile_share_location_checkbox_label),
                     modifier = Modifier.weight(1f)
                 )
                 Checkbox(user.canViewLocation, {user.canViewLocation = !user.canViewLocation})
@@ -89,7 +99,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
                 )
             ) {
                 Text(
-                    "Battery",
+                    stringResource(Res.string.user_profile_share_battery_checkbox_label),
                     modifier = Modifier.weight(1f)
                 )
                 Checkbox(user.canViewBattery, {user.canViewBattery = !user.canViewBattery})
@@ -100,7 +110,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
                 )
             ) {
                 Text(
-                    "Connection",
+                    stringResource(Res.string.user_profile_share_connection_checkbox_label),
                     modifier = Modifier.weight(1f)
                 )
                 Checkbox(user.canViewConnection, {user.canViewConnection = !user.canViewConnection})
@@ -109,7 +119,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
             Row {
                 FilledTonalButton({}) {
                     Text(
-                        "Falsify\nmy Location",
+                        stringResource(Res.string.user_profile_falsify_location),
                         textAlign = TextAlign.Center
                     )
                 }
@@ -117,7 +127,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
 
                 FilledTonalButton({}) {
                     Text(
-                        "Block\n${user.usr}",
+                        stringResource(Res.string.user_profile_block_user, user.usr),
                         textAlign = TextAlign.Center
                     )
                 }
@@ -125,7 +135,7 @@ fun UserProfile(user: User, onBackButtonClicked: () -> Unit) {
             Spacer(Modifier.height(15.dp))
             FilledTonalButton({}) {
                 Text(
-                    "Request\nIntroductions",
+                    stringResource(Res.string.user_profile_request_introductions),
                     textAlign = TextAlign.Center
                 )
             }
