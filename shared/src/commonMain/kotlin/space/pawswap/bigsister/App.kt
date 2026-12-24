@@ -77,6 +77,7 @@ fun App(mapElement: @Composable () -> Unit, backHandler: @Composable (() -> Unit
             ),
         )
     }
+    
     val coroutineScope = rememberCoroutineScope()
     backHandler(
         {

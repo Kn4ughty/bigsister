@@ -43,6 +43,18 @@ const GROUP_CONFIG: fn() -> group::MlsGroupCreateConfig = || {
         .build()
 };
 
+/// Generates a persistent public key pair. This should be saved on the kotlin side and re-used.
+/// Should only be called once, on very first app startup.
+/// The keypair should be securely stored in some android keystore.
+#[uniffi::export]
+pub fn generate_public_private_key_pair() -> Result<Vec<u8>, AppError> {
+    let signature_keys = SignatureKeyPair::new(CIPHER_SUIT.signature_algorithm())?;
+
+    let key_pair_bytes = signature_keys.tls_serialize_detached()?;
+
+    Ok(key_pair_bytes)
+}
+
 pub struct BigSisterOpenMlsProvider {
     storage: OpenMLSStorage,
     crypto: RustCrypto,
@@ -117,23 +129,19 @@ pub struct MlsMessage {
 
 #[derive(uniffi::Object, Debug)]
 pub struct AppState {
-    pub provider: Mutex<BigSisterOpenMlsProvider>,
-    pub db: Mutex<AppStorage>,
-    pub signature_key_pair: SignatureKeyPair,
-    pub user_credential: ClientCredentialV0,
-    pub base_dirpath: String,
+    provider: Mutex<BigSisterOpenMlsProvider>,
+    db: Mutex<AppStorage>,
+    signature_key_pair: SignatureKeyPair,
+    user_credential: ClientCredentialV0,
+    base_dirpath: String,
 }
 
-/// Generates a persistent public key pair. This should be saved on the kotlin side and re-used.
-/// Should only be called once, on very first app startup.
-/// The keypair should be securely stored in some android keystore.
+// This impl block contains getters nd settings for the app state
 #[uniffi::export]
-pub fn generate_public_private_key_pair() -> Result<Vec<u8>, AppError> {
-    let signature_keys = SignatureKeyPair::new(CIPHER_SUIT.signature_algorithm())?;
-
-    let key_pair_bytes = signature_keys.tls_serialize_detached()?;
-
-    Ok(key_pair_bytes)
+impl AppState {
+    pub fn get_self_uuid(&self) -> ClientCredential {
+        self.user_credential.value
+    }
 }
 
 // This impl block contains public functions exported to users of this code
